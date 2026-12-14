@@ -50,19 +50,30 @@ def request(url,limit=32*1024*1024):
         return data,response.url
 
 
+def video_id_in_url(url):
+    parsed=urllib.parse.urlsplit(url)
+    match=re.fullmatch(r'/(?:share/)?(?:video|note)/([0-9]+)/?',parsed.path)
+    if match:
+        return match.group(1)
+    if parsed.path.rstrip('/') in ('/discover','/jingxuan') or parsed.path.startswith('/user/'):
+        values=urllib.parse.parse_qs(parsed.query).get('modal_id',[])
+        if len(values)==1 and re.fullmatch(r'[0-9]+',values[0]):
+            return values[0]
+    return None
+
+
 def resolve(text):
     match=re.search(r'https?://[^\s<>]+',text)
     if not match: raise ValueError('A public Douyin URL is required')
     url=match.group(0).rstrip('，。；;')
     if not allowed(url,SHARE_DOMAINS): raise ValueError('Not a supported Douyin share URL')
-    # Parse only the complete path: query strings and digit prefixes are not IDs.
-    match=re.fullmatch(r'/(?:share/)?(?:video|note)/([0-9]+)/?',urllib.parse.urlsplit(url).path)
-    if not match:
+    video_id=video_id_in_url(url)
+    if not video_id:
         _,url=request(url,2*1024*1024)
         if not allowed(url,SHARE_DOMAINS): raise ValueError('Redirect is not a supported Douyin share URL')
-        match=re.fullmatch(r'/(?:share/)?(?:video|note)/([0-9]+)/?',urllib.parse.urlsplit(url).path)
-    if not match: raise ValueError('No video ID in public redirect')
-    return match.group(1)
+        video_id=video_id_in_url(url)
+    if not video_id: raise ValueError('No video ID in public redirect')
+    return video_id
 
 
 def acquire(video_id,out,max_mb):
@@ -112,10 +123,10 @@ def acquire(video_id,out,max_mb):
     raise RuntimeError('Public media download failed: '+last)
 
 
-def transcribe(media,out,model_path):
+def transcribe(media,out,model_path,*,language='zh'):
     from faster_whisper import WhisperModel
     model=WhisperModel(model_path,device='cpu',compute_type='int8',cpu_threads=4,num_workers=1)
-    segments,info=model.transcribe(str(media),language='zh',beam_size=5,vad_filter=True,word_timestamps=True,condition_on_previous_text=False)
+    segments,info=model.transcribe(str(media),language=language,beam_size=5,vad_filter=True,word_timestamps=True,condition_on_previous_text=False)
     result=[]
     for seg in segments:
         result.append({'start':round(seg.start,3),'end':round(seg.end,3),'text':seg.text.strip(),'avg_logprob':seg.avg_logprob,'words':[{'start':w.start,'end':w.end,'word':w.word,'probability':w.probability} for w in (seg.words or [])]})

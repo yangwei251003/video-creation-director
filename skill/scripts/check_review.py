@@ -70,6 +70,11 @@ def evaluate(review, base):
             report = json.loads((base/visual['report']).read_text(encoding='utf-8-sig'))
             if report.get('status') != 'PASS_RECORD_ONLY' or len(report.get('inputs', [])) < 2 or report.get('timeline_audited') is not True:
                 incomplete.append('visual uniqueness report not passed/bound to inputs')
+            if report.get('kind')=='procedural':
+                if report.get('fingerprinted_frames',0)<2:
+                    incomplete.append('no rendered frames audited')
+            elif report.get('fingerprinted_uses',0)<1:
+                incomplete.append('no source fingerprints')
             for item in report.get('inputs', []):
                 if hashlib.sha256((base/item['file']).read_bytes()).hexdigest() != item['sha256']:
                     incomplete.append('visual uniqueness report stale')

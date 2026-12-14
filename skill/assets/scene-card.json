@@ -1,0 +1,30 @@
+{
+  "mode": "精品",
+  "genre": "剧情",
+  "viewer_question": "星光能否回家",
+  "world_rule": "月心恢复才会照亮山谷",
+  "continuity": [
+    "同一星芒",
+    "鱼朝右",
+    "湖面固定"
+  ],
+  "beats": [
+    {
+      "id": "miss",
+      "before": "星光在鱼嘴",
+      "choice": "力竭落水",
+      "after": "光停在水面",
+      "viewer_change": "独自够不到月心",
+      "camera": "跟随落点，保留上方空月",
+      "palette": [
+        "#122139",
+        "#215262",
+        "#FFD388"
+      ],
+      "material": "青黑水面反射暖光",
+      "sound": "单音中断，水声接管",
+      "failure": "下落看似主动游走",
+      "repair": "延长最高点，保留距离线索"
+    }
+  ]
+}

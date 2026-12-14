@@ -1,19 +1,31 @@
 ---
 name: video-creation-director
-description: Create, edit, adapt and quality-review videos, motion graphics, product promos, explainers and montages. Unified video entry point for Chinese requests such as 视频制作、剪辑、一句话做视频、套模板、字体动效、宣传片 and 动画视频; routes to templates and rendering tools after understanding the brief.
+description: Create, edit, adapt and quality-review videos, motion graphics, product promos, explainers and montages. Unified video entry point for Chinese requests such as 视频制作、剪辑、剧情短片、代码动画、一句话做视频、套模板、字体动效、宣传片 and 动画视频; routes to templates and rendering tools after understanding the brief.
 metadata:
-  version: "2.1.0"
+  version: "3.0.0"
 ---
 
 # 视频创作总导演
 
 以观众理解、真实内容和视觉完成度统筹创作。一个入口，按需调用内部能力；不要要求用户选择一串 Skill。优秀模板是具体对照样本，不是“套上效果即可优秀”的承诺。
 
+## V3 选片种、模式和可验证结果
+
+新作与实质性改编先用[导演台](references/studio.md)选择快速、标准或精品，按用户优先级控制投入。功能性剪辑保留原意，按改动范围核验。剧情先用动作讲清欲望、阻碍、选择与回报，按需用[镜头卡](assets/scene-card.json)。知识片先立论证。剧情与代码动效都要落实美术、摄影和声音的决定。内部做选择，不新增用户审批。
+
+代码动画先读[动作实验室](references/motion-lab.md)，使用统一命名事件驱动动作、镜头、声音和检查。可复用 scripts/director_clock.py，按需试跑 scripts/moonwake_demo.py、固定片长示例 scripts/beacon_demo.py 和 tests。任意帧重取、改时后重新对齐、重点接触和终版可播放都要实测。逐帧筛查用 scripts/motion_audit.py。纯程序判重记录用 scripts/check_procedural.py。使用外部画面仍须执行来源和时间线判重。脚本无警报不等于完整审片。目标是把每个适用维度做到 5/5，证据不足不宣称达到。
+
 ## 1. 从现有信息形成简报
 
 先整理目标/受众、核心信息、平台/画幅、时长/截止时间、素材与许可、品牌/风格禁忌、字幕语言、声音、交付/可编辑性和预算。已有答案不重复问。只集中追问会实质改变结果的缺项；用户说“直接做/你推荐”时自行决定可逆的风格、镜头与工具，简短说明假设后开工，不增加模式选择、分镜批准或预览批准关卡。缺真实数据、人声授权等必要事实时，只阻塞依赖该事实的部分。
 
 一句话输入也运行完整内部流程：**简报 → 参考与镜头卡 → 事实与素材搜集 → 视觉系统 → 分镜/节奏 → 实现 → 对照返修 → 交付**。短的是用户输入，不是制作工序。保留原素材；访谈压缩不能改变否定、条件、数字与因果，旁白按实测音频安排时长。
+
+## 1A. 先让讲述成立，再拆镜头
+
+知识讲解必读[连续叙事与知识逻辑](references/narrative-logic.md)。先写能从头读懂、回答一个明确问题的连续讲述稿，再按语义拆分镜，最后安排音乐节点。不能先固定镜头数量，再拼接研究句子、通用警告或其他媒介对白来填空。每段承接前段已建立的信息，跨知识点需有明确桥梁，不能把相关、类比、实践建议写成已经验证的因果链。
+
+视频与漫画是独立媒介：视频不默认插入六格漫画，不要求沿漫画角色或情节走；漫画仍按漫画叙事制作。有关联知识可合成一片，以一条可复述的主线串联，覆盖映射与主题边界单独核对。内容多就调整结构/时长，不靠字幕快闪或空泛转场凑满时长。保留阅读时间，音乐拍点用于强调与视角推进，不强迫每拍更换概念。
 
 ## 2. 先选相近的真实参考
 
@@ -48,14 +60,16 @@ metadata:
 
 ## 4. 按需选执行能力
 
-每次视频都使用 **OpenFilm 桌面工作台**，先读 [工作台接入与编辑](references/openfilm-workbench.md)，并以本机 `local-environment.json` 定位安装。OpenFilm 承载对话、时间线、手动修改和版本；下表是内部镜头制作能力，最终接入同一工作台。需要手改的字与布局保留为可编辑页面，不烘焙进视频。修改前读取最新文件与用户覆盖项、尊重锁定轨道；无法启动或连接时先诊断，明确未完成范围，不把仅交付MP4说成工作台交付。
+制作动效片时，先读 [动效视频 Skill 组合](references/motion-skill-routing.md)，按本期画面和听觉任务主动加载对应专项，定位到要用的镜头卡、源文件及实际入口。用一种主渲染路线与一张统一事件表组合各项能力，试渲关键段再铺全片。
+
+用户于2026-11-06明确取消OpenFilm：**不再安装、启动、连接或接入OpenFilm工作台**，不调用其CLI/适配器，不把可编辑时间线或DOM层交付作为前置。直接使用适合内容的模板、Remotion、Canvas/HTML、FFmpeg等生成成片；可编辑工程仅在用户明确要求且有实际收益时另行设计。保护已有原件与手改。旧OpenFilm资料是退役历史，不构成执行入口；只有用户今后明确改变该偏好才重新评估。
 
 有声片必读 [声音导演](references/sound-direction.md)：按动作事件安排实测起音、保留分轨、优先原生音画联动、检查全片听感。`scripts/audio_mix.py` 可复用已核实素材做本地分轨混音；`scripts/sound_sources.py` 取得公开许可音效。工具测量不能代替听审。
 
 | 情况 | 内部能力与边界 |
 |---|---|
 | 已有 `.motion` 包 | 读 `motiongit/SKILL.md`，核对包入口、版本、画幅、素材与许可；原生渲染优先。原包只读，个人绑定包不公开 |
-| 定制可编辑动画 | 读当前 Remotion 技能，固定依赖版本，帧时间驱动；所用镜头卡优先忠实迁移，再定制 |
+| 定制逐帧动画 | 读当前 Remotion 技能，固定依赖版本，帧时间驱动；所用镜头卡优先忠实迁移，再定制 |
 | 网页动效与 API | 读 `motion`，Motion 免费 MCP 按既有按需规则启用/释放；Motion 是动画库，不是视频编码器 |
 | 实拍/口播剪辑 | 按素材选择 FFmpeg 或现有编辑器，不强制改成全屏大字和卡片动画 |
 | 图像/旁白/视频生成 | 只补本片缺口，遵守用户工具、预算与使用权；不得默认开付费服务或克隆声音 |

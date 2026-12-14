@@ -43,4 +43,4 @@
 
 透明动画需预先约定目标软件、容器/编码与Alpha支持，按[Remotion透明输出官方文档](https://www.remotion.dev/docs/transparent-videos)选择相容设置；仅把背景颜色删掉不等于正确透明成片。将导出叠在明暗底上检查阴影、半透明边缘、黑边和锯齿，并在实际PPT/编辑器中测试；本技能样例没有验证透明导出。精细控制参考[参数化视频官方文档](https://www.remotion.dev/docs/parameterized-rendering)，通过实际版本支持的props/schema/controls驱动，不假设预览界面已有某个自定义控件。
 
-有声片继续读取 [声音导演](sound-direction.md)，所有项目通过 [OpenFilm工作台](openfilm-workbench.md) 组织交付。
+有声片继续读取 [声音导演](sound-direction.md)，按本片内容选择直接渲染与MP4交付；OpenFilm已依用户2026-11-06指示退役，不安装或调用。

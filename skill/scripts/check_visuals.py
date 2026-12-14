@@ -104,6 +104,8 @@ def evaluate(m, base, ffmpeg=None, timeline=None):
     if m.get('schema_version') != 2:
         errors.append('schema_version must be 2')
     if timeline:
+        if timeline.suffix.lower() not in ('.html','.htm'):
+            gaps.append('unsupported timeline: use motion_audit and check_procedural for generated code')
         te,tg,_=audit_timeline(m,base,timeline);errors.extend(te);gaps.extend(tg)
     else:
         gaps.append('actual timeline not audited')
@@ -197,6 +199,8 @@ def evaluate(m, base, ffmpeg=None, timeline=None):
     for u,s,a in rows:
         if s['id'] not in primaries:
             gaps.append('material slot missing: '+u['id'])
+    if not rows or not prints:
+        gaps.append('no visual media fingerprinted: source coverage is unknown')
     coverage = m.get('coverage', {})
     for key in ('final_timeline_checked', 'nested_media_checked', 'visual_comparison_complete'):
         if coverage.get(key) is not True:
@@ -221,7 +225,7 @@ def main():
         for directory in {p.parent for p in pages}:
             files.update(p.resolve() for p in directory.rglob('*') if p.is_file())
         result['inputs'] = [{'file':str(f), 'sha256':sha(f)} for f in sorted(files)]
-        result['timeline_audited']=True
+        result['timeline_audited']=result['status']=='PASS_RECORD_ONLY'
     except (ValueError, KeyError, TypeError, OSError) as exc:
         result = {'status':'INVALID', 'errors':[str(exc)]}
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')

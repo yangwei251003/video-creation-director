@@ -6,32 +6,38 @@
 
 ![原创字体与视觉设计样例](docs/assets/design-preview.jpg)
 
-## 2.1 新增
+## 3.0 · 用动作讲故事
 
-- OpenFilm本地桌面工作台：统一对话修改、手动编辑、版本及内部渲染能力；保留用户改动。
-- 人与Agent共用的895条素材索引：覆盖视频/图片、音频、贴纸、字体、花字、文字动画、特效、滤镜、转场与模板，保留阿杜/Vincent的精确来源、版本、获取方法和许可。
-- 27个原创可编辑OpenFilm页面；本机另准备100个Kenney音效、30个Lucide图标、6款字体及2个NASA源视频。第三方原素材不随公共仓库捆绑。
-- 后台操作优先：项目读写、原生版本、资源导入、Codex适配器与无头验证，避免占用用户屏幕鼠标。
-- 按实际镜头禁重，裁切/镜像/变速不能绕过；每个素材镜头至少3候选、1主选及可用备选。
-- 判重对照真实时间线、源片段、媒体散列与多帧相似候选；缺证据不放行。
-- 声音事件、实测起音参考、浮点分轨、混音、公开CC0获取；没有听审不宣称音质达标。
-- [三条新教程研究](research/tutorials/sound-openfilm.md) · [OpenFilm验证工程构建说明](examples/openfilm-lab/README.md)。
+![锦鲤点月与玻璃鸟实渲画面](examples/director-v3/pair.jpg)
 
-![实际素材目录](docs/assets/resource-desk.jpg)
+[锦鲤点月 · 16 秒](examples/director-v3/moonwake.mp4) ｜ [玻璃鸟与灯塔 · 12 秒](examples/director-v3/beacon.mp4) ｜ [代码动画指南](skill/references/motion-lab.md) ｜ [导演台](skill/references/studio.md)
 
-895是分层记录数，含来源库、镜头卡、父子变体、单个素材和方法；不是895套独立视频模板，也不表示全部远程内容已运行。本机27页原生导入、27页确定性检查及代表页真实渲染已验证。30秒有声工程完成渲染、解码、背景Agent局部修改和原生编辑闭环；完整连续看审、听审和优秀总分仍未验证。[2.1验证范围](validation/director21/README.md)
+- 剧情、讲解、产品和抽象片按不同问题开场。快速、标准、精品控制试验成本。
+- 用色彩和镜头距离表现选择。两个 Python 案例展示分层投影、关节跟随、失败后再跃、护翼与回光。
+- 一份帧时钟驱动动作、摄影机、声音和接触检查。可整体延后，也可保护总时长。锦鲤支持局部重画。
+- 动态筛查覆盖运动突变、闪烁、重复候选、指定主体与声画事件。脚本只提示复查范围，不发审美认证。没有完整观看证据时不产生总分。
+- 公开包包含原创源码和缩小的 360p 预览。按下列命令生成 720p MP4、48 kHz 分轨和时间码。生成缓存、私人资料、第三方下载、模型和本机路径均不打包。旧工作台适配代码已移出安装目录。
 
-## 在工作台使用素材
+### 复现
 
-先在[素材目录](https://yangwei251003.github.io/video-creation-director/resources.html)查找方向，或让Agent执行：
+使用 Python 3.12，FFmpeg 与 ffprobe 放在 PATH 中。代码动画使用独立虚拟环境，与视频链接识别环境分开。以下命令在仓库根目录执行。
 
-```sh
-python skill/scripts/resource_catalog.py --category text-animation --limit 5
-python skill/scripts/resource_catalog.py 阿杜 --limit 3
-python skill/scripts/resource_catalog.py --id icon:camera
-```
+~~~sh
+python -m pip install -r skill/scripts/requirements-motion.txt
+python skill/scripts/moonwake_demo.py --out koi --proof
+python skill/scripts/moonwake_demo.py --out koi
+python skill/scripts/beacon_demo.py --out glass --delay 12
+python skill/scripts/motion_audit.py glass/beacon.mp4 glass/trace.json --stem glass/sfx.wav --out glass/audit.json
+python -m unittest discover -s skill/tests
+~~~
 
-原生页面源包在 `resources/starter-pack/`。复制到独立资源根的 `Starter/` 后，可用 `resources/install_native.py --resources <root> --saved <OpenFilm-Saved-root> --apply` 比较并备份安装。已配置机器从OpenFilm「素材 → Saved → Director 2.1」使用；字体要在具体页面中用本地 `@font-face` 引用，放入Saved不等于系统安装。远程记录给出源码/下载/API入口；滤镜示例和GLSL转场需按实际媒体适配。[接入、许可与后台操作](skill/references/resource-library.md)
+### 试用提示
+
+请用 $video-creation-director 做一支 12 秒无对白动画。玻璃鸟先护住胸口的光，再把光交给熄灭的灯塔。让犹豫多持续半秒，保留飞行时长和片尾回光，交付独立音效和时间码。
+
+### 本版验证范围
+
+两片全片解码及逐帧筛查共 672 帧。玻璃鸟的第 271 帧附近被提示低运动，抽查可见回光后的缓慢抬翼。锦鲤局部重画第 235 至 254 帧后本机再编码散列一致。检查过关键帧和压缩监听音轨，没有做完整连续画面评审。详见 [升级说明](UPGRADE.md)。
 
 ## 2.0 基础能力
 

@@ -31,11 +31,22 @@ def main():
         if p.is_file():
             try:
                 from fontTools.ttLib import TTFont
-                with TTFont(p) as font:
+                # A TTC/OTC has several faces. Report the face used by default by Pillow.
+                with p.open('rb') as src:
+                    collection = src.read(4) == b'ttcf'
+                if collection:
+                    entry['face_index'] = 0
+                with TTFont(p, **({'fontNumber': 0} if collection else {})) as font:
                     entry['family'] = font['name'].getDebugName(1)
                     entry['axes'] = [{'tag': a.axisTag, 'min': a.minValue, 'max': a.maxValue} for a in font['fvar'].axes] if 'fvar' in font else []
+            except (OSError, ValueError, KeyError, EOFError) as e:
+                entry.update(status='FAIL', reason=type(e).__name__)
             except ImportError:
                 entry['metadata'] = 'NOT_TESTED: optional fontTools not installed'
+            except Exception as e:
+                # FontTools can raise TTLibError or struct.error for corrupt directory tables.
+                entry.update(status='FAIL', reason=type(e).__name__)
+        entry.setdefault('status','MISSING' if not entry['exists'] else 'PASS' if entry.get('family') else 'NOT_TESTED')
         result['fonts'].append(entry)
     text = json.dumps(result, ensure_ascii=False, indent=2)
     if args.out:

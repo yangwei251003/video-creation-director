@@ -1,0 +1,13 @@
+{
+  "audit_sha256": "",
+  "external_visual_clips": false,
+  "sources": [],
+  "full_visual_review": false,
+  "observation": "",
+  "resolved": {},
+  "evidence": null,
+  "example_row": {
+    "file": "scene.py",
+    "sha256": ""
+  }
+}

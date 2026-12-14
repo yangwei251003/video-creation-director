@@ -1,0 +1,82 @@
+{
+  "fps": 24,
+  "mode": "精品",
+  "premise": "月心坠入湖里。锦鲤第一次跃起失败，群萤托起它，让它送回月光。灯火沿湖次第回应。",
+  "beats": [
+    {
+      "id": "start",
+      "frame": 0,
+      "action": "月心摇晃"
+    },
+    {
+      "id": "fall",
+      "frame": 15,
+      "action": "光坠落，天空变暗"
+    },
+    {
+      "id": "touch",
+      "frame": 48,
+      "action": "星光入水"
+    },
+    {
+      "id": "lift",
+      "frame": 57,
+      "action": "衔起星光"
+    },
+    {
+      "id": "peak",
+      "frame": 82,
+      "action": "到不了月亮"
+    },
+    {
+      "id": "miss",
+      "frame": 108,
+      "action": "失手坠水"
+    },
+    {
+      "id": "help",
+      "frame": 123,
+      "action": "群萤自岸边汇来"
+    },
+    {
+      "id": "jump",
+      "frame": 159,
+      "action": "借力再跃"
+    },
+    {
+      "id": "climb",
+      "frame": 197,
+      "action": "向月心加速"
+    },
+    {
+      "id": "hit",
+      "frame": 240,
+      "action": "点月"
+    },
+    {
+      "id": "wide",
+      "frame": 246,
+      "action": "切远景，山谷复明"
+    },
+    {
+      "id": "turn",
+      "frame": 275,
+      "action": "回望湖面"
+    },
+    {
+      "id": "return",
+      "frame": 314,
+      "action": "鱼入水"
+    },
+    {
+      "id": "lantern",
+      "frame": 324,
+      "action": "灯火回应"
+    },
+    {
+      "id": "end",
+      "frame": 384,
+      "action": "画面结束"
+    }
+  ]
+}
