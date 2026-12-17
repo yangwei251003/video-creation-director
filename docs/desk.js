@@ -21,7 +21,13 @@
   const button=document.createElement('button')
   button.textContent=label;button.style.background=review?'#fee1a4':'#b9edce'
   button.onclick=()=>{
-   video.pause();video.currentTime=t
+   video.pause()
+   if(video.readyState>=1)video.currentTime=t
+   else {
+    video.onloadedmetadata=()=>{video.currentTime=t}
+    video.preload='auto'
+    video.load()
+   }
    q('#coverage output').textContent=(review?'待人工检查 · ':'抽样帧 · ')+t.toFixed(2)+' 秒'
   }
   q('#bar').append(button)
@@ -43,6 +49,6 @@
  slider.oninput=()=>document.querySelectorAll('#ratio video').forEach(v=>{
   const seek=()=>{v.pause();v.currentTime=v.duration*slider.value/100}
   if(v.readyState)seek()
-  else{v.onloadedmetadata=seek;v.preload='metadata'}
+  else{v.onloadedmetadata=seek;v.preload='auto';v.load()}
  })
 })()
