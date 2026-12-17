@@ -6,6 +6,14 @@
 
 ![原创字体与视觉设计样例](docs/assets/design-preview.jpg)
 
+## 独立模块与案例
+
+各目录保留自己的源码、使用说明及许可。请在所选子目录中安装依赖、运行或测试，避免混用环境和本地数据。 安装技能时单独复制对应目录，保留原名和全部参考文件。
+
+- [four-style-motion-video](skills/four-style-motion-video/)　Codex skill for code-driven motion graphics, four narrative styles, and visual, motion, and sound review
+- [video-link-reader](skills/video-link-reader/)　视频证据读取Skill与Python分析器，附原创视频和真实抽帧OCR演示。
+
+
 ## 3.0 · 用动作讲故事
 
 ![锦鲤点月与玻璃鸟实渲画面](examples/director-v3/pair.jpg)
