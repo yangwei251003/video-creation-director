@@ -12,6 +12,46 @@
 <body><main class="wrap">
 <nav><strong>VIDEO CREATION DIRECTOR</strong><div><a href="resources.html">素材库</a><a href="https://github.com/yangwei251003/video-creation-director">项目源码</a><a href="https://github.com/yangwei251003/video-creation-director#安装到-codex">安装</a></div></nav>
 <section class="hero"><div><div class="eyebrow">DESIGN STUDY / 02.10</div><h1>让信息<br>被看见。</h1></div><p>用真实素材建立可信度，用字体、空间和运动组织信息。一个视频入口，完成从想法到可编辑成片的制作过程。</p></section>
+<section id="desk">
+<style>
+#desk{padding:24px 0;color:inherit;line-height:1.65}
+#desk summary{cursor:pointer;font-size:clamp(18px,2.3vw,26px);font-weight:bold;padding:14px 0}
+#desk details{border-top:1px solid #82939a88;padding:6px}
+#desk :is(input,select,button){font:inherit;padding:7px 12px;margin:4px;max-width:94%;border-radius:8px;border:1px solid #6e8584;background:white;color:#123735}
+#desk button{cursor:pointer}
+#verified-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr));gap:12px}
+#verified-list article{padding:12px;background:#eaf3ef;color:#143e3f;border-radius:12px}
+#verified-list a{display:block;color:#154745;text-decoration:underline}
+#verified-list img{width:100%;height:103px;object-fit:cover}
+#desk video{width:100%;height:auto;position:static;display:block}
+#desk .frames{display:flex;gap:2%;align-items:center;justify-content:center}
+#desk figure{margin:0;position:relative;width:65%}#desk figure+figure{width:24%}
+#desk figure:after{position:absolute;content:"";inset:8% 7% 15%;border:2px dashed #ffee94;pointer-events:none}
+#bar{display:flex;gap:3px;background:#274350;padding:6px;border-radius:8px}
+#bar button{padding:10px 0;flex:1;margin:0;border:none;font-size:14px}
+</style>
+<h2>从实测样例开始</h2>
+<details open><summary>27 个已验证组件</summary>
+<p>原记录核对了确定性寻帧与页面错误。查看每项代码与许可后再复用。</p>
+<label>筛选 <input id="look" type="search" placeholder="标题、类型或编号"></label><output id="count"></output>
+<div id="verified-list"></div></details>
+<details><summary>外部素材线索与许可</summary>
+<p>外部目录包含远程线索和层级记录，不代表已下载或已获商用许可。使用前回到原作者页面核对具体条款和署名要求。</p>
+<a href="resources.html">进入完整资源库</a></details>
+<details id="coverage"><summary>定位还没看过的画面</summary>
+<p>来自 6 秒合成样片的 OCR 抽帧记录。绿色为抽帧锚点，琥珀色为抽样跳过、建议补看的区间。点选区间跳到中点，连续动作仍需人工核对。</p>
+<video controls playsinline muted preload="none" src="assets/coverage.mp4"></video>
+<div id="bar"></div><output aria-live="polite"></output></details>
+<details id="lesson"><summary>同一个概念，四种讲法</summary>
+<label>分拣线为什么排队 <select><option>视觉隐喻</option><option>物体状态</option><option>变量图解</option><option>像素剧情</option></select></label>
+<p role="status"></p></details>
+<details id="ratio"><summary>同一信息，横竖屏怎么取舍</summary>
+<p>横屏可并排呈现证据与结论。竖屏保留主体，将说明移至下一拍。虚线为本示例的字幕建议范围，左右各留 7%，上留 8%，下留 15%，未针对特定平台认证。</p>
+<div class="frames"><figure><video controls muted playsinline preload="none" src="assets/design-lab-wide.mp4"></video></figure>
+<figure><video controls muted playsinline preload="none" src="assets/design-lab-vertical.mp4"></video></figure></div>
+<label>同步进度 <input type="range" min="0" max="100" value="0"></label></details>
+</section>
+<script src="starter-data.js"></script><script src="desk.js"></script>
 <section class="rule"><div class="intro"><h2>01 / 横屏 · 信息有层次，镜头有连接</h2><span>1920 × 1080 / 30 FPS / 15 S / SILENT</span></div><div class="screen"><video controls playsinline preload="metadata" poster="assets/design-preview.jpg" aria-label="横屏原创设计样片，15秒，无声"><source src="assets/design-lab-wide.mp4" type="video/mp4">浏览器暂不支持视频。<a href="assets/design-lab-wide.mp4">下载横屏样片</a></video></div><p class="caption">原创 Remotion 设计验证场：宋黑搭配、语义分组、结构图形与共享视觉锚点。此示例按静音设计。</p></section>
 <section class="second"><figure class="portrait"><div class="screen"><video controls playsinline preload="metadata" aria-label="竖屏原创设计样片，15秒，无声"><source src="assets/design-lab-vertical.mp4" type="video/mp4">浏览器暂不支持视频。<a href="assets/design-lab-vertical.mp4">下载竖屏样片</a></video></div><figcaption class="caption">02 / 竖屏适配 · 1080 × 1920</figcaption></figure><div class="notes"><div class="eyebrow">FROM REFERENCE TO OUTPUT</div><h2>少量输入，<br>完整的制作过程。</h2><div class="row"><b>01</b><div><h3>让素材承担信息</h3><p>主动检索事实、官方案例、真实界面、图像与音轨。核对出处后下载，并应用到具体镜头。</p></div></div><div class="row"><b>02</b><div><h3>把美术方向落到参数</h3><p>字体角色、语义层级、颜色、阅读窗口与转场锚点，共同服务于观众理解。</p></div></div><div class="row"><b>03</b><div><h3>以参考和证据返修</h3><p>比较真实演示，先做代表性片段，修复最重要差距，再检查完整成片。技术通过不代替看审和听审。</p></div></div></div></section>
 <section class="rule"><div class="intro"><h2>素材工作台 / 从表达目的开始找</h2><span>895 条分层记录 / 27 个原创页面</span></div><a href="resources.html"><img src="assets/resource-desk.jpg" alt="可分类搜索并播放原创组件的素材目录" style="width:100%;border:1px solid var(--line)"></a><p class="caption">视频、图片、声音、贴纸、字体、文字动画、特效、滤镜与转场。保留获取方式和核验范围，未下载的远程内容给出精确入口。<a href="resources.html">进入素材库 →</a> · <a href="assets/native-page-render.mp4">原生组件导出样片（4秒，无声）</a></p></section>

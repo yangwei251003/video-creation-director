@@ -128,3 +128,7 @@ FFmpeg不在当前PATH时传 `--ffmpeg-dir`。检查器只核验技术与记录�
 MIT许可只覆盖本项目原创内容与代码。第三方模板、字体、音乐、源码分别保留原许可；NC资源只做方法研究与链接索引，未捆绑其完整技能/实现。详见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。下载器开源不代表第三方视频可以再发布。
 
 本项目承诺具体标准与可核查的制作过程，不承诺任意输入一次生成必然达到大师水准。
+
+## 发布样例检查
+
+以 `resources/starter-pack/index.json` 和其引用的本地源文件为准。发布前运行 `python tools/sync_starter.py --write` 派生展示目录，再运行 `python tools/sync_starter.py` 验证无差异。`--find orbit` 过滤差异路径。新组件需先取得验证记录，远程条目仍单独保留。
